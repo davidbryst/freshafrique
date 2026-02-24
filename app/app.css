@@ -1,15 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Enhanced Palette - Ivorian Warmth */
+  --color-fresh-cream: #F2F0E9;
+  /* Slightly warmer stone */
+  --color-fresh-forest: #0D1F16;
+  /* Darker, richer green */
+  --color-fresh-sage: #8DAA91;
+  --color-fresh-olive: #5F6F52;
+  --color-fresh-terra: #E05A39;
+  /* Punchier Terracotta/Piment */
+  --color-fresh-gold: #C6A868;
+  /* Premium Gold Accent */
+
+  --font-display: "Syne", sans-serif;
+  --font-body: "Space Grotesk", sans-serif;
 }
 
-html,
-body {
-  @apply bg-white dark:bg-gray-950;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
+  body {
+    background-color: var(--color-fresh-cream);
+    color: var(--color-fresh-forest);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-fresh-cream);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-fresh-terra);
+    /* Updated to Orange */
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-fresh-forest);
+  }
+}
+
+@layer utilities {
+  .text-outline {
+    -webkit-text-stroke: 1px var(--color-fresh-forest);
+    color: transparent;
+  }
+
+  /* Reveal Animation Utility */
+  .reveal-img {
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+  }
+
+  .reveal-img.active {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
   }
 }
