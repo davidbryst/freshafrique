@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://freshafrique.ci/sitemap.xml
+Sitemap: https://freshafrique.vercel.app/sitemap.xml

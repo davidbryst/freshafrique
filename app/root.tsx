@@ -48,21 +48,22 @@ export function Layout({ children }: { children: React.ReactNode }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Restaurant",
-              "name": "Fresh Afrique",
-              "description": "Cuisine ivoirienne authentique et généreuse à Abidjan. Braisés au charbon, plats traditionnels et Babi Lifestyle.",
-              "url": "https://freshafrique.ci",
-              "address": {
+              name: "Fresh Afrique",
+              description:
+                "Cuisine ivoirienne authentique et généreuse à Abidjan. Braisés au charbon, plats traditionnels et Babi Lifestyle.",
+              url: "https://freshafrique.vercel.app",
+              address: {
                 "@type": "PostalAddress",
-                "streetAddress": "Rue des Jardins",
-                "addressLocality": "Cocody Deux Plateaux",
-                "addressRegion": "Abidjan",
-                "addressCountry": "CI"
+                streetAddress: "Rue des Jardins",
+                addressLocality: "Cocody Deux Plateaux",
+                addressRegion: "Abidjan",
+                addressCountry: "CI",
               },
-              "servesCuisine": ["Ivoirienne", "Africaine", "Braisés"],
-              "priceRange": "$$",
-              "openingHours": "Mo-Su 11:00-23:00",
-              "currenciesAccepted": "XOF"
-            })
+              servesCuisine: ["Ivoirienne", "Africaine", "Braisés"],
+              priceRange: "$$",
+              openingHours: "Mo-Su 11:00-23:00",
+              currenciesAccepted: "XOF",
+            }),
           }}
         />
       </head>
@@ -73,9 +74,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <CustomCursor />
               <Header />
               <ReservationModal />
-              <main className="grow">
-                {children}
-              </main>
+              <main className="grow">{children}</main>
               <Footer />
             </div>
           </SmoothScroll>
